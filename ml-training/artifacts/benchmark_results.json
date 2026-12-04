@@ -1,0 +1,160 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct (4-bit QLoRA + rsLoRA)",
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "method": "QLoRA NF4 + rsLoRA (r=32, alpha=64, 7 target modules, assistant-only loss mask)",
+  "gpu_name": "Tesla T4",
+  "vram_gb": 14.56,
+  "train_samples": 1200,
+  "val_samples": 160,
+  "test_samples": 160,
+  "trainable_params": 59867136,
+  "total_params": 3145805824,
+  "trainable_pct": 1.903,
+  "train_seconds": 896.6,
+  "final_train_loss": 1.0139,
+  "json_validity_rate": 0.9187,
+  "status_macro_f1": 0.5084,
+  "avg_latency_ms": 1806.1,
+  "base": {
+    "strict_json_validity_rate": 0.7438,
+    "parseable_json_rate": 0.7438,
+    "status_accuracy": 0.0,
+    "status_macro_f1": 0.0,
+    "hard_veto_recall": 0.0,
+    "alert_code_f1": 0.0,
+    "avg_latency_ms": 1878.4,
+    "per_pack_macro_f1": {
+      "banking-sbp": 0.0,
+      "field-ops": 0.0,
+      "healthcare-pk": 0.0,
+      "legal-civic": 0.0
+    },
+    "sample_predictions": [
+      {
+        "id": "sanad_test_0075",
+        "pack_id": "field-ops",
+        "gold_status": "warning",
+        "pred_status": "invalid_json",
+        "strict_json": false
+      },
+      {
+        "id": "sanad_test_0125",
+        "pack_id": "banking-sbp",
+        "gold_status": "verified",
+        "pred_status": "success",
+        "strict_json": true
+      },
+      {
+        "id": "sanad_test_0083",
+        "pack_id": "banking-sbp",
+        "gold_status": "hard_veto",
+        "pred_status": "VERIFIED",
+        "strict_json": true
+      },
+      {
+        "id": "sanad_test_0090",
+        "pack_id": "healthcare-pk",
+        "gold_status": "verified",
+        "pred_status": "success",
+        "strict_json": true
+      },
+      {
+        "id": "sanad_test_0073",
+        "pack_id": "field-ops",
+        "gold_status": "hard_veto",
+        "pred_status": "success",
+        "strict_json": true
+      }
+    ]
+  },
+  "fine_tuned": {
+    "strict_json_validity_rate": 0.9187,
+    "parseable_json_rate": 0.9187,
+    "status_accuracy": 0.7875,
+    "status_macro_f1": 0.5084,
+    "hard_veto_recall": 0.7273,
+    "alert_code_f1": 0.2759,
+    "avg_latency_ms": 1806.1,
+    "per_pack_macro_f1": {
+      "banking-sbp": 0.6146,
+      "field-ops": 0.7073,
+      "healthcare-pk": 0.6246,
+      "legal-civic": 0.5542
+    },
+    "sample_predictions": [
+      {
+        "id": "sanad_test_0075",
+        "pack_id": "field-ops",
+        "gold_status": "warning",
+        "pred_status": "warning",
+        "strict_json": true
+      },
+      {
+        "id": "sanad_test_0125",
+        "pack_id": "banking-sbp",
+        "gold_status": "verified",
+        "pred_status": "verified",
+        "strict_json": true
+      },
+      {
+        "id": "sanad_test_0083",
+        "pack_id": "banking-sbp",
+        "gold_status": "hard_veto",
+        "pred_status": "hard_veto",
+        "strict_json": true
+      },
+      {
+        "id": "sanad_test_0090",
+        "pack_id": "healthcare-pk",
+        "gold_status": "verified",
+        "pred_status": "verified",
+        "strict_json": true
+      },
+      {
+        "id": "sanad_test_0073",
+        "pack_id": "field-ops",
+        "gold_status": "hard_veto",
+        "pred_status": "hard_veto",
+        "strict_json": true
+      }
+    ]
+  },
+  "deltas": {
+    "strict_json_validity_delta": 0.1749,
+    "status_macro_f1_delta": 0.5084,
+    "hard_veto_recall_delta": 0.7273,
+    "alert_code_f1_delta": 0.2759
+  },
+  "loss_curve": [
+    {
+      "step": 6,
+      "epoch": 0.04,
+      "loss": 2.2486
+    },
+    {
+      "step": 12,
+      "epoch": 0.08,
+      "loss": 0.9281
+    },
+    {
+      "step": 18,
+      "epoch": 0.12,
+      "loss": 0.3321
+    },
+    {
+      "step": 24,
+      "epoch": 0.16,
+      "loss": 0.5552
+    },
+    {
+      "step": 30,
+      "epoch": 0.2,
+      "loss": 1.1335
+    },
+    {
+      "step": 36,
+      "epoch": 0.24,
+      "loss": 0.8858
+    }
+  ]
+}
