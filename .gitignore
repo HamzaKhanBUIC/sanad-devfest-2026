@@ -1,0 +1,67 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Next.js / Expo
+node_modules/
+.next/
+out/
+.expo/
+dist/
+build/
+*.tsbuildinfo
+
+# Local dev databases, blobs & graph outputs
+local_data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+graphify-out/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Large ML binary weights/archives (keep benchmark JSON & adapter_config.json tracked)
+ml-training/artifacts/*.zip
+ml-training/artifacts/**/*.safetensors
+ml-training/artifacts/**/*.bin
+ml-training/artifacts/**/checkpoints/
+
+# Remotion video renders & large media
+demo-video/node_modules/
+demo-video/out/
+Sanad_DevFest2026_Demo.mp4
+demo-video/scripts/_audio_src/
+demo-video/scripts/_raw_audio/
+*.wav
+
+# Internal agent tooling, editor configs & planning scratch
+.agents/
+AGENTS.md
+skills-lock.json
+research-lab/
+mobile/AGENTS.md
+mobile/.claude/
+mobile/.vscode/
+
+# Video production workspace (final demo hosted publicly; screenshots tracked in docs/screenshots/)
+demo-video/
