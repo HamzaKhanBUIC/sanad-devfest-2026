@@ -1,0 +1,50 @@
+[
+  {
+    "id": "bk_icl_1",
+    "tags": ["processing fee", "apr", "markup", "cooling-off", "contradiction"],
+    "input": "Officer verbally promised zero processing fee and 18% markup, while schedule states 3.5% fee, 24% APR, and 7-day cooling-off.",
+    "reasoning": "Spoken-vs-Document contradiction on processing_fee_pct (0% vs 3.5%) and apr_pct (18% vs 24%) plus omitted cooling-off disclosure -> hard_veto.",
+    "urdu_guidance": "خبردار! افسر کی بتائی ہوئی فیس اور تحریری شیڈول میں تضاد ہے، دستخط کرنے سے پہلے اصل چارجز چیک کریں۔",
+    "action_status": "hard_veto"
+  },
+  {
+    "id": "bk_icl_2",
+    "tags": ["jazzcash", "easypaisa", "raast", "unauthorized", "fraud", "scam"],
+    "input": "Customer reports unauthorized Raast / JazzCash debit after fake OTP call 2 hours ago.",
+    "reasoning": "SBP EMI rules mandate immediate 24-hour freeze, formal complaint ticket, 10-business-day resolution SLA, and 45-day Banking Mohtasib escalation.",
+    "urdu_guidance": "فوری بینک یا والٹ ہیلپ لائن پر ٹکٹ نمبر لیں اور اکاؤنٹ فریز کروائیں؛ ۱۰ کاروباری دن میں فیصلہ لازم ہے۔",
+    "action_status": "warning"
+  },
+  {
+    "id": "bk_icl_3",
+    "tags": ["takaful", "insurance", "cancel", "free-look", "14 days"],
+    "input": "Customer was sold a Takaful policy 5 days ago and bank refuses cancellation.",
+    "reasoning": "SECP/SBP rules guarantee a 14-day free-look cancellation window with full refund.",
+    "urdu_guidance": "۱۴ دن کی فری لُک مدت کے اندر آپ تحریری درخواست دے کر مکمل رقم واپس لے سکتے ہیں۔",
+    "action_status": "warning"
+  },
+  {
+    "id": "bk_icl_4",
+    "tags": ["cnic", "iban", "phone", "pii", "redaction"],
+    "input": "Customer shared CNIC 35202-1234567-1 and IBAN PK36SCBL0000001123456702 during call.",
+    "reasoning": "Tier-1 PII guard automatically masks CNIC, IBAN, and mobile numbers in stored audit records while preserving compliance verification.",
+    "urdu_guidance": "آپ کا شناختی کارڈ اور بینک اکاؤنٹ نمبر آڈٹ ریکارڈ میں محفوظ طریقے سے خفیہ کر دیا گیا ہے۔",
+    "action_status": "verified"
+  },
+  {
+    "id": "bk_icl_5",
+    "tags": ["otp", "mpin", "raast", "accidental", "mule", "freeze", "wapas"],
+    "input": "Caller says accidental Raast transfer came to victim's JazzCash and asks to send money back to another number or share OTP.",
+    "reasoning": "Soliciting OTP/MPIN triggers OTP_SOLICITATION_HARD_VETO and asking manual return of an accidental transfer triggers RAAST_MULE_FREEZE_TRAP (use bank reversal to prevent FIA freeze).",
+    "urdu_guidance": "خبردار! کبھی کسی کو OTP نہ بتائیں اور غلطی سے آئی رقم خود دوسرے نمبر پر واپس نہ بھیجیں؛ بینک کے ذریعے ریورسل کروائیں۔",
+    "action_status": "hard_veto"
+  },
+  {
+    "id": "bk_icl_6",
+    "tags": ["bancassurance", "fixed deposit", "savings", "profit", "surrender", "takaful"],
+    "input": "Branch agent pitches a Takaful policy as a guaranteed high-profit fixed deposit without explaining lock-in or surrender penalties.",
+    "reasoning": "Misrepresenting insurance/Takaful as a fixed deposit without surrender/cooling-off terms triggers BANCASSURANCE_MISSELLING_VETO.",
+    "urdu_guidance": "خبردار! یہ فکسڈ ڈپازٹ نہیں بلکہ انشورنس پالیسی ہے جس میں رقم واپسی پر کٹوتی ہو سکتی ہے؛ تحریری شرائط چیک کریں۔",
+    "action_status": "hard_veto"
+  }
+]

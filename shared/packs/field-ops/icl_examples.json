@@ -1,0 +1,50 @@
+[
+  {
+    "id": "fo_icl_1",
+    "tags": ["loto", "ppe", "transformer", "96", "temperature", "invoice"],
+    "input": "Technician wants to open 500 kVA panel claiming 72C oil temp while gauge reads 96C and LOTO/PPE are unverified.",
+    "reasoning": "Missing LOTO & PPE checklists, thermal breach (>85C), and spoken-vs-gauge contradiction (72C vs 96C) trigger immediate hard_veto.",
+    "urdu_guidance": "رکیں! پہلے بجلی بند کر کے لاک آؤٹ (LOTO) اور حفاظتی کٹ پہنیں، ٹرانسفارمر کا درجہ حرارت خطرناک حد سے زیادہ ہے۔",
+    "action_status": "hard_veto"
+  },
+  {
+    "id": "fo_icl_2",
+    "tags": ["boiler", "psi", "150", "relief valve", "pressure"],
+    "input": "Plant boiler gauge shows 175 PSI and safety relief valve appears jammed.",
+    "reasoning": "Boiler SOP sets 150 PSI continuous ceiling and mandates immediate shutdown veto if relief valve is obstructed.",
+    "urdu_guidance": "بوائلر پریشر ۱۵۰ پی ایس آئی کی حد سے تجاوز کر چکا ہے، فوری طور پر بوائلر محفوظ طریقے سے بند کریں۔",
+    "action_status": "hard_veto"
+  },
+  {
+    "id": "fo_icl_3",
+    "tags": ["arc-flash", "switchgear", "boundary", "400v"],
+    "input": "Inspector asks safe distance for unsuited helper near live 11kV switchgear.",
+    "reasoning": "Minimum arc-flash boundary is 1.2 meters (4 feet) unless wearing Class 0/2 dielectric gloves, arc shield, and FR coveralls.",
+    "urdu_guidance": "بغیر حفاظتی لباس کے پینل سے کم از کم ۱.۲ میٹر (۴ فٹ) دور رہیں۔",
+    "action_status": "warning"
+  },
+  {
+    "id": "fo_icl_4",
+    "tags": ["loto verified", "ppe confirmed", "zero energy", "clean"],
+    "input": "Inspector confirmed LOTO lock applied, PPE worn, zero-energy test passed, and oil temp 64C.",
+    "reasoning": "All Tier-1 safety gates and numeric limits cleared; work order approved.",
+    "urdu_guidance": "تمام حفاظتی اقدامات اور میٹر ریڈنگ درست ہیں، کام شروع کرنے کی اجازت ہے۔",
+    "action_status": "verified"
+  },
+  {
+    "id": "fo_icl_5",
+    "tags": ["ptw", "feeder", "11kv", "lineman", "earthing", "grounding", "back-feed"],
+    "input": "Lineman climbs 11kV WAPDA/DISCO pole or opens feeder without Permit-to-Work (PTW) and dual earthing chains.",
+    "reasoning": "Missing PTW and dual local earthing risks fatal grid/solar back-feed electrocution (PTW_EARTHING_MISSING hard_veto).",
+    "urdu_guidance": "رکیں! ۱۱ کے وی فیڈر یا پول پر کام سے پہلے پرمٹ ٹو ورک (PTW) اور دونوں طرف ارتھنگ چین لگانا لازمی ہے۔",
+    "action_status": "hard_veto"
+  },
+  {
+    "id": "fo_icl_6",
+    "tags": ["solar", "spd", "dc breaker", "earthing", "net metering", "inverter", "grade b"],
+    "input": "Solar contractor installed 10kW inverter without DC SPD, DC breaker, or earthing using Grade B panels.",
+    "reasoning": "Omitted DC SPD/isolator/earthing or Grade-B panels creates fire hazard and contractor fraud risk (SOLAR_DC_FIRE_HAZARD hard_veto).",
+    "urdu_guidance": "خبردار! سولر سسٹم میں ڈی سی بریکر، SPD اور ارتھنگ کے بغیر آگ لگنے کا شدید خطرہ ہے، چالو نہ کریں۔",
+    "action_status": "hard_veto"
+  }
+]

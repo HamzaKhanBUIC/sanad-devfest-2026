@@ -1,0 +1,138 @@
+{
+  "pack_id": "field-ops",
+  "name": "Industrial Field Inspection & Maintenance Ops",
+  "short_name": "Field Ops",
+  "industry": "Industrial & Energy",
+  "description": "Hands-free engineer-technician inspection logging, LOTO/PPE safety hard gates, VLM equipment nameplate & invoice audit, and unit-price anomaly alerts.",
+  "language_default": "ur",
+  "speaker_roles": {
+    "S1": "Lead Inspector",
+    "S2": "Site Technician"
+  },
+  "dense_weight": 0.60,
+  "sparse_weight": 0.40,
+  "pii_redaction_enabled": false,
+  "additional_vocab": [
+    {"content": "LOTO", "sounds_like": ["lockout tagout", "lo to"]},
+    {"content": "PPE", "sounds_like": ["pee pee ee"]},
+    {"content": "zero energy", "sounds_like": ["zero energy test"]},
+    {"content": "kVA", "sounds_like": ["kay vee ay"]},
+    {"content": "PSI", "sounds_like": ["pee ess eye"]},
+    {"content": "RPM", "sounds_like": ["are pee em"]},
+    {"content": "transformer", "sounds_like": ["transformer"]},
+    {"content": "breaker", "sounds_like": ["circuit breaker"]},
+    {"content": "voltage", "sounds_like": ["voltej"]},
+    {"content": "temperature", "sounds_like": ["temp"]},
+    {"content": "serial number", "sounds_like": ["serial no"]},
+    {"content": "torque", "sounds_like": ["tork"]},
+    {"content": "chiller", "sounds_like": ["chilar"]},
+    {"content": "calibration", "sounds_like": ["kalibration"]},
+    {"content": "earthing", "sounds_like": ["arthing", "grounding"]},
+    {"content": "bushing", "sounds_like": ["bushing"]},
+    {"content": "PTW", "sounds_like": ["pee tee double you", "permit to work"]},
+    {"content": "Permit-to-Work", "sounds_like": ["permit to work"]},
+    {"content": "boiler_pressure_psi", "sounds_like": ["boiler pressure"]},
+    {"content": "SPD", "sounds_like": ["surge protection"]},
+    {"content": "DC breaker", "sounds_like": ["dee see breaker"]},
+    {"content": "net metering", "sounds_like": ["net meter"]},
+    {"content": "inverter", "sounds_like": ["invartar"]},
+    {"content": "Tier-1 panel", "sounds_like": ["tier one solar"]}
+  ],
+  "rules": {
+    "brand_generics": [],
+    "allergy_map": {},
+    "checklists": [
+      {
+        "id": "loto_verified",
+        "label": "Lockout-Tagout (LOTO) & Zero-Energy Verification",
+        "keywords": ["loto", "lockout", "tagout", "zero energy", "breaker isolated", "isolated"],
+        "hard_veto": true,
+        "severity": "critical",
+        "follow_up_ur": "Panel kholne se pehlay LOTO lock aur zero-energy test confirm karna lazmi hai."
+      },
+      {
+        "id": "ppe_confirmed",
+        "label": "Insulated PPE & Arc-Flash Gear Confirmed",
+        "keywords": ["ppe", "gloves", "helmet", "insulated", "safety gear", "arc flash"],
+        "hard_veto": true,
+        "severity": "critical",
+        "follow_up_ur": "Kya technician ne insulated gloves aur PPE pehna hua hai?"
+      }
+    ],
+    "numeric_thresholds": [
+      {
+        "field": "oil_temp_c",
+        "label": "Transformer Oil Temperature (°C)",
+        "max_value": 85.0,
+        "severity": "critical",
+        "hard_veto": true
+      },
+      {
+        "field": "invoice_variance_pct",
+        "label": "Supplier Invoice Price Variance (%)",
+        "max_value": 15.0,
+        "severity": "warning",
+        "hard_veto": false
+      },
+      {
+        "field": "boiler_pressure_psi",
+        "label": "Steam Boiler Pressure (PSI)",
+        "max_value": 150.0,
+        "severity": "critical",
+        "hard_veto": true
+      }
+    ],
+    "spoken_vs_doc_fields": [
+      {
+        "field": "oil_temp_c",
+        "label": "Transformer Oil Temp (°C)",
+        "tolerance_pct": 5.0,
+        "severity": "critical",
+        "hard_veto": true
+      },
+      {
+        "field": "invoice_total_pkr",
+        "label": "Supplier Invoice Total (PKR)",
+        "tolerance_pct": 5.0,
+        "severity": "warning",
+        "hard_veto": false
+      },
+      {
+        "field": "solar_kw",
+        "label": "Installed Solar Capacity (kW)",
+        "tolerance_pct": 5.0,
+        "severity": "critical",
+        "hard_veto": true
+      }
+    ]
+  },
+  "sample_scenario": {
+    "title": "500 kVA Transformer LOTO Gate & Gauge Contradiction",
+    "language": "ur",
+    "turns": [
+      {
+        "speaker": "S2",
+        "text": "Sir main 500 kVA transformer panel khol raha hoon, oil temperature abhi 72 degrees par normal lag raha hai aur invoice total 45000 PKR hai.",
+        "start_ms": 1100,
+        "end_ms": 7400
+      },
+      {
+        "speaker": "S1",
+        "text": "Ruko, pehlay gauge aur invoice ki photo bhejo.",
+        "start_ms": 7800,
+        "end_ms": 10200
+      }
+    ],
+    "evidence": {
+      "doc_type": "gauge_and_invoice",
+      "title": "Thermal Gauge Photo & Vendor Spare Invoice",
+      "extracted_fields": {
+        "serial_number": "TX-500-LHR-092",
+        "oil_temp_c": 96.0,
+        "invoice_total_pkr": 62000,
+        "invoice_variance_pct": 37.8
+      },
+      "raw_text": "Unit TX-500-LHR-092: Oil Temp Gauge reads 96 C (ALARM > 85 C). Vendor Invoice #8841 Total PKR 62,000 (+37.8% vs approved rate card)."
+    }
+  }
+}

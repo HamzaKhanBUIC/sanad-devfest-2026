@@ -1,0 +1,125 @@
+{
+  "pack_id": "banking-sbp",
+  "name": "SBP Banking, Fintech & Insurance Compliance Shield",
+  "short_name": "Banking & SBP",
+  "industry": "Banking & Fintech",
+  "description": "Monitors financial advisory, loan/wallet disputes, and insurance calls against State Bank of Pakistan (SBP) disclosure mandates, redacts CNIC/IBAN PII, and catches spoken-vs-schedule fee contradictions.",
+  "language_default": "ur",
+  "speaker_roles": {
+    "S1": "Bank Officer",
+    "S2": "Customer"
+  },
+  "dense_weight": 0.60,
+  "sparse_weight": 0.40,
+  "pii_redaction_enabled": true,
+  "additional_vocab": [
+    {"content": "SBP", "sounds_like": ["State Bank", "ess bee pee"]},
+    {"content": "IBAN", "sounds_like": ["eye ban", "iban"]},
+    {"content": "CNIC", "sounds_like": ["shanakhti card", "see en eye see"]},
+    {"content": "JazzCash", "sounds_like": ["jazz cash"]},
+    {"content": "Easypaisa", "sounds_like": ["easy paisa"]},
+    {"content": "Raast", "sounds_like": ["raast"]},
+    {"content": "KIBOR", "sounds_like": ["kibor"]},
+    {"content": "markup", "sounds_like": ["mark up", "sood"]},
+    {"content": "APR", "sounds_like": ["annual percentage rate"]},
+    {"content": "processing fee", "sounds_like": ["processing fees"]},
+    {"content": "early settlement", "sounds_like": ["early settlement penalty"]},
+    {"content": "cooling-off", "sounds_like": ["cooling off period"]},
+    {"content": "chargeback", "sounds_like": ["charge back"]},
+    {"content": "Takaful", "sounds_like": ["takaful"]},
+    {"content": "Banking Mohtasib", "sounds_like": ["mohtasib"]},
+    {"content": "OTP", "sounds_like": ["oh tee pee"]},
+    {"content": "FED", "sounds_like": ["federal excise duty"]},
+    {"content": "deductible", "sounds_like": ["deductible"]},
+    {"content": "MPIN", "sounds_like": ["em pin"]},
+    {"content": "T-PIN", "sounds_like": ["tee pin"]},
+    {"content": "Bancassurance", "sounds_like": ["bank assurance"]},
+    {"content": "surrender penalty", "sounds_like": ["surrender charges"]},
+    {"content": "account freeze", "sounds_like": ["account block"]},
+    {"content": "NCCIA", "sounds_like": ["cyber crime"]},
+    {"content": "reversal", "sounds_like": ["transaction reversal"]}
+  ],
+  "rules": {
+    "brand_generics": [],
+    "allergy_map": {},
+    "checklists": [
+      {
+        "id": "markup_disclosed",
+        "label": "SBP Mandatory Markup / APR Disclosure",
+        "keywords": ["markup", "apr", "kibor", "interest rate", "profit rate", "munafa"],
+        "hard_veto": false,
+        "severity": "warning",
+        "follow_up_ur": "Kya officer ne salana markup ya APR rate wazeh tor par bataya hai?"
+      },
+      {
+        "id": "processing_fee_disclosed",
+        "label": "SBP Processing & Documentation Fee Disclosure",
+        "keywords": ["processing fee", "documentation fee", "fed", "charges", "fee"],
+        "hard_veto": false,
+        "severity": "warning",
+        "follow_up_ur": "Kya processing fee aur FED charges ki tafseel batai gayi hai?"
+      },
+      {
+        "id": "cooling_off_disclosed",
+        "label": "SBP Mandatory Cooling-Off Cancellation Window",
+        "keywords": ["cooling-off", "cooling off", "cancel", "wapas", "cancellation window"],
+        "hard_veto": true,
+        "severity": "critical",
+        "follow_up_ur": "SBP qanoon ke mutabiq cooling-off cancellation muddat batana lazmi hai."
+      }
+    ],
+    "numeric_thresholds": [
+      {
+        "field": "apr_pct",
+        "label": "Effective APR (%)",
+        "max_value": 32.0,
+        "severity": "warning",
+        "hard_veto": false
+      }
+    ],
+    "spoken_vs_doc_fields": [
+      {
+        "field": "processing_fee_pct",
+        "label": "Processing fee (%)",
+        "tolerance_pct": 0.1,
+        "severity": "critical",
+        "hard_veto": true
+      },
+      {
+        "field": "apr_pct",
+        "label": "Markup / APR (%)",
+        "tolerance_pct": 0.5,
+        "severity": "critical",
+        "hard_veto": true
+      }
+    ]
+  },
+  "sample_scenario": {
+    "title": "SBP Fee Contradiction, Missing Cooling-Off & CNIC/IBAN Redaction",
+    "language": "ur",
+    "turns": [
+      {
+        "speaker": "S1",
+        "text": "Sir, is personal finance offer par zero processing fee hai aur sirf 18 percent salana markup lagega.",
+        "start_ms": 1200,
+        "end_ms": 6800
+      },
+      {
+        "speaker": "S2",
+        "text": "Mera CNIC 35202-1234567-1 hai aur IBAN PK36SCBL0000001123456702 hai, phone 0300-1234567. Mujhe schedule par fee zyada lag rahi hai.",
+        "start_ms": 7200,
+        "end_ms": 14100
+      }
+    ],
+    "evidence": {
+      "doc_type": "bank_fee_schedule",
+      "title": "Branch Fee & Finance Schedule",
+      "extracted_fields": {
+        "processing_fee_pct": 3.5,
+        "apr_pct": 24.0,
+        "cooling_off_days": 7
+      },
+      "raw_text": "Schedule of Charges: Non-refundable Processing Fee 3.5% + FED. Effective APR 24.0% p.a. Cooling-off period: 7 business days."
+    }
+  }
+}

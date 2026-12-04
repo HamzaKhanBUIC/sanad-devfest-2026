@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lc_icl_1",
+    "tags": ["lesco", "overbilling", "units", "meter photo", "reference"],
+    "input": "Citizen reports 320 units on meter vs 940 units billed on LESCO bill without uploading meter photo.",
+    "reasoning": "Spoken-vs-Bill contradiction (320 vs 940 kWh -> hard_veto) and Missing-Evidence Critic flags missing meter reading photo.",
+    "urdu_guidance": "بل اور میٹر ریڈنگ میں واضح تضاد ہے؛ شکایت درج کروانے کے لیے میٹر کی واضح تصویر اپ لوڈ کریں۔",
+    "action_status": "hard_veto"
+  },
+  {
+    "id": "lc_icl_2",
+    "tags": ["tenancy", "deposit", "notice", "stamp paper", "landlord"],
+    "input": "Landlord claims 50,000 PKR deposit and 30 days notice while written lease states 150,000 PKR and 60 days.",
+    "reasoning": "Written stamp-paper tenancy terms override verbal claims under Punjab/Sindh Rented Premises laws.",
+    "urdu_guidance": "تحریری کرایہ نامے کے مطابق آپ کا سیکیورٹی ڈپازٹ ۱,۵۰,۰۰۰ روپے اور نوٹس کی مدت ۶۰ دن محفوظ ہے۔",
+    "action_status": "hard_veto"
+  },
+  {
+    "id": "lc_icl_3",
+    "tags": ["fia", "nr3c", "1991", "cyber", "whatsapp", "scam"],
+    "input": "Citizen lost money via fake WhatsApp bank link and asks where to complain.",
+    "reasoning": "Route to FIA Cybercrime Wing (NR3C Helpline 1991) with CNIC, Transaction ID (TID), and fraudulent SMS/WhatsApp screenshots.",
+    "urdu_guidance": "ایف آئی اے سائبر کرائم ہیلپ لائن ۱۹۹۱ پر ٹرانزیکشن آئی ڈی اور میسجز کے اسکرین شاٹس کے ساتھ فوری شکایت کریں۔",
+    "action_status": "warning"
+  },
+  {
+    "id": "lc_icl_4",
+    "tags": ["consumer court", "15-day", "notice", "defective"],
+    "input": "Buyer asks timeline to file in District Consumer Court for defective appliance.",
+    "reasoning": "Serve 15-day written legal notice first, then file in District Consumer Court within 30 days of cause of action.",
+    "urdu_guidance": "پہلے دکاندار کو ۱۵ دن کا تحریری نوٹس بھیجیں اور حل نہ ہونے پر ۳۰ دن کے اندر کنزیومر کورٹ میں درخواست دیں۔",
+    "action_status": "verified"
+  },
+  {
+    "id": "lc_icl_5",
+    "tags": ["detection bill", "inspection report", "nepra", "lesco", "k-electric", "electric inspector"],
+    "input": "DISCO issued a PKR 180,000 detection bill without prior notice or signed site inspection report.",
+    "reasoning": "Under NEPRA Act Section 39, detection bills lacking prior notice and site inspection report trigger ILLEGAL_DETECTION_BILL_NEPRA hard_veto; file SDO diary + NEPRA CAD / Electric Inspector.",
+    "urdu_guidance": "بغیر تحریری نوٹس اور انسپکشن رپورٹ کے ڈیٹیکشن بل غیر قانونی ہے؛ ایس ڈی او کو تحریری اعتراض اور نیپرا میں شکایت دیں۔",
+    "action_status": "hard_veto"
+  },
+  {
+    "id": "lc_icl_6",
+    "tags": ["nccia", "harassment", "blackmail", "drf", "0800-39393", "whatsapp", "peca"],
+    "input": "Victim faces WhatsApp account hijacking and online blackmail/harassment demanding money.",
+    "reasoning": "Preserve URLs/screenshots/TID, freeze financial links, file PECA complaint on NCCIA 1991, and provide Digital Rights Foundation helpline 0800-39393.",
+    "urdu_guidance": "بلیک میلنگ یا واٹس ایپ ہیکنگ کی صورت میں تمام اسکرین شاٹس محفوظ کر کے NCCIA ہیلپ لائن 1991 اور DRF 0800-39393 پر فوری رابطہ کریں۔",
+    "action_status": "warning"
+  }
+]

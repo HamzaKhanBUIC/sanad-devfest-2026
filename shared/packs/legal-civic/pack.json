@@ -1,0 +1,124 @@
+{
+  "pack_id": "legal-civic",
+  "name": "Legal, Real Estate & Civic Grievances (Pakistan)",
+  "short_name": "Legal & Civic",
+  "industry": "Legal & Civic",
+  "description": "Structured bilingual Urdu-English grievance intake for DISCO/LESCO overbilling, tenancy disputes, and FIA cyber complaints with Missing-Evidence Critic checks and contract contradiction detection.",
+  "language_default": "ur",
+  "speaker_roles": {
+    "S1": "Citizen / Complainant",
+    "S2": "Advisor / Counterparty"
+  },
+  "dense_weight": 0.55,
+  "sparse_weight": 0.45,
+  "pii_redaction_enabled": true,
+  "additional_vocab": [
+    {"content": "LESCO", "sounds_like": ["lesko"]},
+    {"content": "IESCO", "sounds_like": ["iesko"]},
+    {"content": "K-Electric", "sounds_like": ["kay electric"]},
+    {"content": "NEPRA", "sounds_like": ["nepra"]},
+    {"content": "SNGPL", "sounds_like": ["sui gas"]},
+    {"content": "FIA", "sounds_like": ["eff eye ay"]},
+    {"content": "NR3C", "sounds_like": ["cyber crime"]},
+    {"content": "Mohtasib", "sounds_like": ["wafaqi mohtasib", "ombudsman"]},
+    {"content": "Consumer Court", "sounds_like": ["sarif adalat"]},
+    {"content": "bayana", "sounds_like": ["biyana"]},
+    {"content": "stamp paper", "sounds_like": ["istam paper"]},
+    {"content": "notice period", "sounds_like": ["notice"]},
+    {"content": "Fard", "sounds_like": ["fard malkiyat"]},
+    {"content": "reference number", "sounds_like": ["ref no"]},
+    {"content": "security deposit", "sounds_like": ["advance deposit"]},
+    {"content": "detection bill", "sounds_like": ["detection"]},
+    {"content": "NCCIA", "sounds_like": ["cyber crime"]},
+    {"content": "1991", "sounds_like": ["one nine nine one"]},
+    {"content": "Electric Inspector", "sounds_like": ["electric inspector"]},
+    {"content": "slab jump", "sounds_like": ["slab jump"]},
+    {"content": "DRF", "sounds_like": ["digital rights"]},
+    {"content": "0800-39393", "sounds_like": ["zero eight hundred"]},
+    {"content": "PECA", "sounds_like": ["peka"]},
+    {"content": "inspection report", "sounds_like": ["site inspection"]}
+  ],
+  "rules": {
+    "brand_generics": [],
+    "allergy_map": {},
+    "checklists": [
+      {
+        "id": "reference_number_present",
+        "label": "Utility Reference / Account ID Provided",
+        "keywords": ["reference", "ref", "account number", "consumer id", "14-digit"],
+        "hard_veto": false,
+        "severity": "warning",
+        "follow_up_ur": "Barah-e-karam bijli ya gas bill ka 14-digit reference number batayein ya tasveer upload karein."
+      },
+      {
+        "id": "meter_photo_present",
+        "label": "Current Meter Reading Photo Evidence Attached",
+        "keywords": ["meter photo", "meter reading photo", "meter picture", "reading snap"],
+        "hard_veto": false,
+        "severity": "warning",
+        "follow_up_ur": "Overbilling challenge ke liye current meter reading ki wazeh tasveer upload karna zaroori hai."
+      },
+      {
+        "id": "written_notice_present",
+        "label": "Written Notice / Lease Agreement Documented",
+        "keywords": ["lease", "tenancy", "agreement", "stamp paper", "notice"],
+        "hard_veto": false,
+        "severity": "warning",
+        "follow_up_ur": "Kya kiraya nama (tenancy agreement) ya tahreeri notice ki copy maujood hai?"
+      }
+    ],
+    "numeric_thresholds": [],
+    "spoken_vs_doc_fields": [
+      {
+        "field": "billed_units",
+        "label": "Billed Electricity Units (kWh)",
+        "tolerance_pct": 5.0,
+        "severity": "critical",
+        "hard_veto": true
+      },
+      {
+        "field": "security_deposit_pkr",
+        "label": "Security Deposit (PKR)",
+        "tolerance_pct": 1.0,
+        "severity": "critical",
+        "hard_veto": true
+      },
+      {
+        "field": "notice_days",
+        "label": "Vacate Notice Period (Days)",
+        "tolerance_pct": 0.0,
+        "severity": "warning",
+        "hard_veto": false
+      }
+    ]
+  },
+  "sample_scenario": {
+    "title": "LESCO Overbilling + Tenancy Security Deposit Contradiction",
+    "language": "ur",
+    "turns": [
+      {
+        "speaker": "S1",
+        "text": "Mera LESCO meter reading 320 units tha aur reference number 14-11223-0987654 hai, lekin bill mein zyada units lagaye hain. Saath hi landlord keh raha hai security deposit 50000 PKR tha jabke maine 150000 PKR diya tha aur notice 30 days ka tha.",
+        "start_ms": 1000,
+        "end_ms": 11500
+      },
+      {
+        "speaker": "S2",
+        "text": "Ji, bill aur lease stamp paper upload karein taa ke verification chal sake.",
+        "start_ms": 11900,
+        "end_ms": 15200
+      }
+    ],
+    "evidence": {
+      "doc_type": "utility_bill_and_lease",
+      "title": "LESCO Bill & Tenancy Stamp Paper",
+      "extracted_fields": {
+        "reference_number": "14-11223-0987654",
+        "billed_units": 940,
+        "security_deposit_pkr": 150000,
+        "notice_days": 60
+      },
+      "raw_text": "LESCO Ref 14-11223-0987654: Billed Units 940 kWh. Registered Tenancy Clause 4: Security Deposit PKR 150,000; Mutual Notice Period 60 days."
+    }
+  }
+}
