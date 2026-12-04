@@ -97,7 +97,7 @@ export function HeroSection() {
       {/* Top daylight caption under fixed nav */}
       <div className="editorial-gutter relative z-10 mx-auto w-full max-w-[1440px] pt-20 sm:pt-24">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4B5563]">
-          Built for clinics, banks, and work sites across Pakistan
+          Counter safety platform for clinics, banks, and work sites. Free Urdu receipt for every citizen.
         </p>
       </div>
 
@@ -137,9 +137,9 @@ export function HeroSection() {
             آواز اور کاغذ کی فوری تصدیق، ہر شہری کا تحفظ
           </p>
           <p className="mt-2 text-base leading-relaxed text-[#E5E7EB] sm:text-lg">
-            A doctor writes a second penicillin brand. A caller asks for your bank PIN. A technician
-            skips isolation on a live solar line. Sanad hears spoken Urdu and English, checks the
-            paper slip, and blocks the mistake before anyone gets hurt.
+            Staff at clinics, banks, and plant sites run Sanad right at the counter. It listens to
+            spoken Urdu and English, checks the paper slip, blocks dangerous mistakes on the desk,
+            and hands the citizen a free verified Urdu receipt on their phone.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">

@@ -50,6 +50,7 @@ ml-training/artifacts/**/checkpoints/
 demo-video/node_modules/
 demo-video/out/
 Sanad_DevFest2026_Demo.mp4
+Sanad_DevFest2026_LiveDemo.mp4
 demo-video/scripts/_audio_src/
 demo-video/scripts/_raw_audio/
 *.wav

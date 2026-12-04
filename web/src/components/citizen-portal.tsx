@@ -319,7 +319,7 @@ export function CitizenPortal({ sessionId }: { sessionId: string }) {
             </Link>
             <div className="ml-1 flex items-center gap-2">
               <span className="text-sm font-bold text-[#09090B]">
-                {brand?.name || "Sanad"} ({getFriendlyCardLabel(session?.pack_id)})
+                {brand?.name || "Sanad"} Verified Citizen Receipt ({getFriendlyCardLabel(session?.pack_id)})
               </span>
             </div>
           </div>
@@ -362,6 +362,10 @@ export function CitizenPortal({ sessionId }: { sessionId: string }) {
       </header>
 
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:py-8">
+        <div className="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-4 py-2.5 text-xs font-medium text-[#3F3F46]">
+          Issued free by your service counter. No sign-in required.
+        </div>
+
         {error && (
           <div
             role="alert"

@@ -535,6 +535,21 @@ export function SectorPortal({ packId }: { packId: string }) {
             </div>
 
             <div className="space-y-5 p-6">
+              <div
+                className="rounded-md border px-3.5 py-2.5 text-xs leading-relaxed"
+                style={{
+                  borderColor: theme.colors.border,
+                  backgroundColor: theme.isDarkSurface ? "#181A20" : "#FAFAFA",
+                  color: theme.colors.textSecondary,
+                }}
+              >
+                <span className="font-bold" style={{ color: theme.colors.textPrimary }}>
+                  Staff Counter Desk:
+                </span>{" "}
+                Operators run live checks here. Every check automatically issues a free Urdu Safety
+                Receipt to the citizen&apos;s phone (no citizen sign-in needed).
+              </div>
+
               {/* Demo Access Details */}
               <div
                 className="rounded-md border p-3.5"

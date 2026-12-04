@@ -2,7 +2,7 @@
 
 **Hear the slip. Stop the harm.**
 
-Sanad listens to spoken Urdu and English at a clinic, bank desk, or work site, reads the paper slip, and blocks dangerous mistakes before anyone gets hurt. The citizen walks away with a plain Urdu safety card on their phone, free, with no sign in.
+Sanad is a counter-to-citizen verification platform. Staff at clinics, banks, and work sites run Sanad at the service desk to cross-check spoken Urdu and English against paper slips, stop dangerous mistakes immediately, and hand the citizen a free verified Urdu Safety Receipt on their phone with no sign in.
 
 | For judges | Link |
 |---|---|
@@ -12,7 +12,7 @@ Sanad listens to spoken Urdu and English at a clinic, bank desk, or work site, r
 | Live API health | https://sanad-api-p26tplbrua-uc.a.run.app/readyz |
 | Google A2A Agent Card | https://sanad-api-p26tplbrua-uc.a.run.app/.well-known/agent-card.json |
 
-**Who it is for:** institutions (clinics, pharmacies, banks, plant sites, legal desks) use Sanad at the counter. Citizens are protected for free through the Urdu phone card.
+**How the B2B2C model works:** regulated institutions (clinics, pharmacies, banks, plant sites, civic desks) deploy Sanad on their counter desk, and every check automatically generates a free QR-linked Urdu Safety Receipt for the citizen.
 
 **Try it in 30 seconds:** open the live app, press **Run Real Live Check** on the homepage, then **Open Phone Card**.
 
