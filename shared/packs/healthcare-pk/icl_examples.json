@@ -1,0 +1,58 @@
+[
+  {
+    "id": "hc_icl_1",
+    "tags": ["duplicate", "augmentin", "calamox", "penicillin", "allergy"],
+    "input": "Doctor prescribed Calamox 625mg while patient's old parchi lists Augmentin 625mg and patient has penicillin rash.",
+    "reasoning": "Calamox and Augmentin share identical generic amoxicillin+clavulanate (DUPLICATE_GENERIC hard_veto) and patient reported penicillin allergy (ALLERGY_CONFLICT hard_veto).",
+    "urdu_guidance": "خبردار! آگمینٹن اور کیلاموکس ایک ہی دوا ہیں اور آپ کو پینسلین سے الرجی ہے، یہ ہرگز نہ کھائیں۔",
+    "action_status": "hard_veto"
+  },
+  {
+    "id": "hc_icl_2",
+    "tags": ["dengue", "brufen", "panadol", "nsaid", "platelets", "fever"],
+    "input": "Patient has dengue fever with low platelets and doctor mentions Brufen for body ache.",
+    "reasoning": "Dengue protocol strictly bans NSAIDs like Brufen/ibuprofen/aspirin due to hemorrhage risk; switch to Paracetamol (Panadol) only.",
+    "urdu_guidance": "ڈینگی بخار میں بروفن یا اسپرین خطرناک ہے، صرف ڈاکٹر کے مشورے سے پیناڈول لیں۔",
+    "action_status": "hard_veto"
+  },
+  {
+    "id": "hc_icl_3",
+    "tags": ["risek", "khali pait", "paracetamol", "clean", "morning"],
+    "input": "Doctor prescribed Risek 20mg before breakfast and Panadol 500mg after meal; patient confirmed no allergies.",
+    "reasoning": "No duplicate active ingredients and allergy screen passed; translate BD/AC abbreviations into visual Sun/Meal/Moon cards.",
+    "urdu_guidance": "رائزک کیپسول صبح ناشتے سے آدھا گھنٹہ پہلے خالی پیٹ اور پیناڈول کھانے کے بعد لیں۔",
+    "action_status": "verified"
+  },
+  {
+    "id": "hc_icl_4",
+    "tags": ["pediatric", "child", "calpol", "dosage", "weight"],
+    "input": "Caregiver asks how much Calpol syrup to give a 15kg child every 6 hours.",
+    "reasoning": "Pediatric paracetamol dosing is 10-15 mg/kg per dose (150-225 mg/dose for 15kg), max 60 mg/kg/day; warn not to combine with Panadol drops.",
+    "urdu_guidance": "بچے کے وزن کے مطابق صحیح خوراک ناپ کر دیں اور پیناڈول یا کالپول کو آپس میں ہرگز نہ ملائیں۔",
+    "action_status": "verified"
+  },
+  {
+    "id": "hc_icl_5",
+    "tags": ["unknown", "experimental", "abstention", "ungrounded"],
+    "input": "Patient asks about an undocumented herbal injection not in DRAP guidelines or session record.",
+    "reasoning": "Low RAG confidence (<0.72) and missing session evidence; abstain and escalate for human clinician review.",
+    "urdu_guidance": "اس غیر مصدقہ دوا کی تصدیق موجودہ ریکارڈ میں نہیں، براہ کرم ڈاکٹر سے براہ راست مشورہ کریں۔",
+    "action_status": "requires_human_review"
+  },
+  {
+    "id": "hc_icl_6",
+    "tags": ["polypharmacy", "elderly", "5", "multiple", "diabetes", "bp"],
+    "input": "Elderly patient brings 6 active prescriptions including Glucophage, Concor, Norvasc, Lipitor, Risek, and Panadol.",
+    "reasoning": "Concurrent >=5 drugs trigger POLYPHARMACY_RISK warning requiring geriatric schedule reconciliation and enlarged pictorial Sun/Meal/Moon instructions.",
+    "urdu_guidance": "بزرگ مریض پانچ سے زیادہ دوائیں لے رہے ہیں؛ ڈاکٹر سے پرچی سادہ کروائیں اور صبح و شام کے نشان کے مطابق کھائیں۔",
+    "action_status": "warning"
+  },
+  {
+    "id": "hc_icl_7",
+    "tags": ["warfarin", "loprin", "nsaid", "brufen", "bleed", "interaction"],
+    "input": "Patient taking Warfarin or Loprin blood thinner is prescribed Brufen or Voltaren for knee pain.",
+    "reasoning": "Anticoagulant/antiplatelet (Warfarin/Loprin/Ascard) combined with NSAID (Brufen/Voltaren) risks severe GI or intracranial hemorrhage (DRUG_INTERACTION_BLEED_RISK hard_veto).",
+    "urdu_guidance": "خبردار! خون پتلا کرنے والی دوا کے ساتھ بروفن یا وولٹارین لینے سے شدید خون بہنے کا خطرہ ہے، فوراً بند کریں۔",
+    "action_status": "hard_veto"
+  }
+]
