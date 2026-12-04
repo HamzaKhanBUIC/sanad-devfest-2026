@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="light"] {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-surface-solid: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text-primary: #09090b;
+  --text-secondary: #3f3f46;
+  --text-muted: #52525b;
+  --focus-ring: #09090b;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg-canvas: #111214;
+  --bg-surface: #181a1f;
+  --bg-surface-solid: #181a1f;
+  --bg-elevated: #22252b;
+  --border-subtle: #2c3038;
+  --border-strong: #3e4450;
+  --text-primary: #f4f4f5;
+  --text-secondary: #b4b8c2;
+  --text-muted: #9399a6;
+  --focus-ring: #f4f4f5;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+::selection {
+  background-color: #09090b;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] ::selection {
+  background-color: #f4f4f5;
+  color: #111214;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .surface-card-interactive:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-urdu {
+  font-family: var(--font-urdu), var(--font-sans), sans-serif;
+  line-height: 1.85;
+}
+
+.btn-tactile {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.btn-tactile:active {
+  transform: scale(0.98);
+}
+
+/* Editorial homepage layout & kinetic waterline typography */
+:root {
+  --gutter: clamp(16px, 3vw, 40px);
+}
+
+.editorial-gutter {
+  padding-inline: var(--gutter);
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+}
+
+.hero-waterline {
+  --seam: 43%;
+  --hs: clamp(38px, 11vw, 72px);
+  --ph-hero: min(64svh, 540px);
+}
+
+@media (min-width: 768px) {
+  .hero-waterline {
+    --seam: 54%;
+    --hs: clamp(64px, 8.6vw, 144px);
+  }
+}
+
+.press-tactile {
+  transition:
+    transform 100ms ease-out,
+    background-color 140ms ease-out,
+    border-color 140ms ease-out;
+}
+
+.press-tactile:active {
+  transform: scale(0.97);
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-bar {
+  transform-origin: bottom center;
+  animation: eq-bar 900ms cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-eq-bar {
+    animation: none !important;
+    transform: scaleY(0.6);
+  }
+
+  .btn-tactile {
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .btn-tactile:active {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
