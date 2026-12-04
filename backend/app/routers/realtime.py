@@ -63,6 +63,7 @@ async def stream_session_audio(
     ws_hub: WsHubDep,
     orchestrator: OrchestratorDep,
     icl_selector: IclSelectorDep,
+    language: Annotated[str | None, Query(pattern="^(ur|en)$")] = None,
 ) -> None:
     session = await storage.get_session(session_id)
     if not session:
@@ -94,7 +95,7 @@ async def stream_session_audio(
         await run_speechmatics_audio_proxy(
             websocket=websocket,
             session_id=session_id,
-            language=session.language,
+            language=language or session.language,
             pack=pack,
             speechmatics_api_key=settings.speechmatics_api_key,
             ws_hub=ws_hub,

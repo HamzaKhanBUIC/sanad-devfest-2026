@@ -23,3 +23,8 @@ ml-training/artifacts/*.zip
 ml-training/artifacts/*.safetensors
 ml-training/artifacts/*.bin
 ml-training/artifacts/urdish-qlora-adapter
+demo-video
+docs
+Sanad_DevFest2026_Demo.mp4
+*.mp4
+*.wav

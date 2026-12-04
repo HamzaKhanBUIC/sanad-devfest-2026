@@ -514,3 +514,53 @@ def test_speechmatics_utterance_coalescer_merges_fragments_and_filters_blips() -
     asyncio.run(_run())
 
 
+def test_speechmatics_hallucination_loop_filter() -> None:
+    import asyncio
+
+    from app.schemas.session import TranscriptTurnCreate
+    from app.services.speechmatics_service import (
+        UtteranceCoalescer,
+        is_hallucination_loop,
+        is_phantom_blip,
+    )
+
+    assert is_hallucination_loop("ایکس ایکس ایکس ایکس ایکس") is True
+    assert is_phantom_blip("ایکس ایکس ایکس ایکس") is True
+    assert is_hallucination_loop("اچھا مجھے بتائیں کہ کیا مسئلہ چل رہے ؟") is False
+
+    async def _run() -> None:
+        finals: list[TranscriptTurnCreate] = []
+        partials: list[tuple[str, str]] = []
+
+        async def _on_partial(text: str, speaker: str) -> None:
+            partials.append((text, speaker))
+
+        async def _on_final(turn: TranscriptTurnCreate) -> None:
+            finals.append(turn)
+
+        coalescer = UtteranceCoalescer(
+            on_partial_async=_on_partial,
+            on_final_async=_on_final,
+            flush_delay_sec=0.05,
+        )
+
+        await coalescer.push_partial("ایکس ایکس ایکس ایکس", "S1")
+        await coalescer.push_final(
+            TranscriptTurnCreate(speaker="S1", text="ایکس ایکس ایکس ایکس", start_ms=0, end_ms=900)
+        )
+        await asyncio.sleep(0.08)
+        assert partials == []
+        assert finals == []
+
+        await coalescer.push_partial("Mujhe penicillin se", "S2")
+        await coalescer.push_final(
+            TranscriptTurnCreate(speaker="S2", text="Mujhe penicillin se allergy hai.", start_ms=1000, end_ms=2200)
+        )
+        assert len(partials) == 1
+        assert len(finals) == 1
+        assert finals[0].text == "Mujhe penicillin se allergy hai."
+
+    asyncio.run(_run())
+
+
+

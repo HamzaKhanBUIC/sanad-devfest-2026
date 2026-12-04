@@ -33,8 +33,11 @@ function downsampleBuffer(
   return result;
 }
 
-const SPEECH_RMS_THRESHOLD = 0.014;
-const HANGOVER_MS = 1400;
+const SPEECH_RMS_THRESHOLD = 0.022;
+const ONSET_FRAMES = 2;
+const HANGOVER_MS = 1200;
+const SILENCE_FLUSH_MS = 650;
+const IDLE_KEEPALIVE_MS = 8000;
 const LEVEL_THROTTLE_MS = 120;
 
 export class PcmAudioStreamer {
@@ -167,7 +170,7 @@ export class PcmAudioStreamer {
           channelCount: 1,
           echoCancellation: true,
           noiseSuppression: true,
-          autoGainControl: true,
+          autoGainControl: false,
         },
       });
       // Use native hardware sample rate and downsample cleanly to Speechmatics 16kHz PCM_S16LE
@@ -180,6 +183,11 @@ export class PcmAudioStreamer {
       this.silentGain.gain.value = 0;
 
       let lastSpeechMs = 0;
+      let consecutiveSpeech = 0;
+      let wasInSpeech = false;
+      let silenceFlushUntilMs = 0;
+      let lastKeepaliveMs = performance.now();
+      let stalePartialCleared = true;
       let lastLevelEmitMs = 0;
       let lastEmittedLevel = -1;
 
@@ -204,16 +212,40 @@ export class PcmAudioStreamer {
         }
 
         if (rms >= SPEECH_RMS_THRESHOLD) {
-          lastSpeechMs = now;
+          consecutiveSpeech += 1;
+          if (consecutiveSpeech >= ONSET_FRAMES) {
+            lastSpeechMs = now;
+            wasInSpeech = true;
+            stalePartialCleared = false;
+          }
+        } else {
+          consecutiveSpeech = 0;
+        }
+
+        const inSpeechWindow = wasInSpeech && now - lastSpeechMs <= HANGOVER_MS;
+        if (wasInSpeech && !inSpeechWindow) {
+          wasInSpeech = false;
+          silenceFlushUntilMs = now + SILENCE_FLUSH_MS;
         }
 
         if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-          if (now - lastSpeechMs <= HANGOVER_MS) {
+          if (inSpeechWindow) {
             const pcm16 = downsampleBuffer(input, hardwareRate, 16000);
             this.ws.send(pcm16.buffer);
-          } else {
+            lastKeepaliveMs = now;
+          } else if (now <= silenceFlushUntilMs) {
             const silenceLen = Math.max(1, Math.round((input.length * 16000) / hardwareRate));
             this.ws.send(new Int16Array(silenceLen).buffer);
+            lastKeepaliveMs = now;
+          } else {
+            if (!stalePartialCleared && now >= silenceFlushUntilMs + 1500) {
+              stalePartialCleared = true;
+              onPartial("");
+            }
+            if (now - lastKeepaliveMs >= IDLE_KEEPALIVE_MS) {
+              this.ws.send("ping");
+              lastKeepaliveMs = now;
+            }
           }
         }
       };

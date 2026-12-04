@@ -290,6 +290,7 @@ export function SessionWorkspace({
   const [turnText, setTurnText] = useState("");
   const [partialText, setPartialText] = useState("");
   const [micActive, setMicActive] = useState(false);
+  const [micLang, setMicLang] = useState<"ur" | "en">("ur");
   const [micLevel, setMicLevel] = useState(0);
   const [micStatus, setMicStatus] = useState<string | null>(null);
   const [wsConnected, setWsConnected] = useState(false);
@@ -434,7 +435,7 @@ export function SessionWorkspace({
     streamerRef.current = streamer;
     try {
       await streamer.start(
-        `${wsBaseUrl()}/ws/sessions/${sessionId}/audio`,
+        `${wsBaseUrl()}/ws/sessions/${sessionId}/audio?language=${micLang}`,
         setMicLevel,
         setPartialText,
         (statusMsg) => {
@@ -899,19 +900,63 @@ export function SessionWorkspace({
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={handleToggleMic}
-                className="btn-tactile inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md bg-[var(--btn-bg)] px-4 py-2 text-xs font-bold hover:bg-[var(--btn-hover)]"
-                style={
-                  micActive
-                    ? { backgroundColor: "#DC2626", color: "#FFFFFF" }
-                    : primaryBtnStyle
-                }
-              >
-                {micActive ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
-                <span>{micActive ? "Stop Speaking" : "Speak Live (Urdu / EN)"}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <div
+                  className="inline-flex rounded-md border p-0.5 text-xs font-semibold"
+                  role="group"
+                  aria-label="Live microphone language"
+                  style={{
+                    borderColor: theme.colors.border,
+                    backgroundColor: sem.subBg,
+                  }}
+                >
+                  {(["ur", "en"] as const).map((langOption) => {
+                    const selected = micLang === langOption;
+                    return (
+                      <button
+                        key={langOption}
+                        type="button"
+                        disabled={micActive}
+                        aria-pressed={selected}
+                        onClick={() => setMicLang(langOption)}
+                        className="min-h-[34px] cursor-pointer rounded px-2.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-60"
+                        style={
+                          selected
+                            ? {
+                                backgroundColor: theme.colors.accentBg,
+                                color: theme.colors.accentText,
+                              }
+                            : {
+                                color: theme.colors.textSecondary,
+                              }
+                        }
+                      >
+                        {langOption === "ur" ? "Urdu" : "English"}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleToggleMic}
+                  className="btn-tactile inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md bg-[var(--btn-bg)] px-4 py-2 text-xs font-bold hover:bg-[var(--btn-hover)]"
+                  style={
+                    micActive
+                      ? { backgroundColor: "#DC2626", color: "#FFFFFF" }
+                      : primaryBtnStyle
+                  }
+                >
+                  {micActive ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                  <span>
+                    {micActive
+                      ? "Stop Speaking"
+                      : micLang === "en"
+                        ? "Speak Live (English)"
+                        : "Speak Live (Urdu)"}
+                  </span>
+                </button>
+              </div>
             </div>
 
             {/* Clean Audio Level Bar (shown while speaking live) */}

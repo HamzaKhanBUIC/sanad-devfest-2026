@@ -43,10 +43,32 @@ def _clean_alpha_chars(text: str) -> str:
     return re.sub(r"[\s.,?!؟۔'\"()\[\]\-:;]+", "", text)
 
 
+def is_hallucination_loop(text: str) -> bool:
+    """Detect repetitive ASR silence hallucinations such as 'ایکس ایکس ایکس...'."""
+    stripped = text.strip()
+    if not stripped:
+        return False
+    tokens = [_clean_alpha_chars(w).lower() for w in stripped.split()]
+    tokens = [t for t in tokens if t]
+    if len(tokens) < 2:
+        return False
+    for idx in range(2, len(tokens)):
+        if tokens[idx] == tokens[idx - 1] == tokens[idx - 2]:
+            return True
+    unique_tokens = set(tokens)
+    if len(tokens) >= 4 and (len(unique_tokens) / len(tokens)) <= 0.35:
+        return True
+    if len(unique_tokens) == 1 and tokens[0] not in _SAFETY_BYPASS_TERMS:
+        return True
+    return False
+
+
 def is_phantom_blip(text: str) -> bool:
     """Drop isolated 1-word silence hallucinations (e.g. 'سے', 'دی') unless safety-critical."""
     stripped = text.strip()
     if not stripped:
+        return True
+    if is_hallucination_loop(stripped):
         return True
     letters = _clean_alpha_chars(stripped)
     if not letters:
@@ -119,7 +141,7 @@ class UtteranceCoalescer:
 
     async def push_partial(self, text: str, speaker: str) -> None:
         clean = text.strip()
-        if not clean:
+        if not clean or is_hallucination_loop(clean):
             return
         async with self._state_lock:
             if self._parts and self._speaker:
@@ -129,11 +151,13 @@ class UtteranceCoalescer:
             else:
                 preview = clean
                 preview_speaker = speaker
+        if is_hallucination_loop(preview):
+            return
         await self._on_partial_async(preview, preview_speaker)
 
     async def push_final(self, turn: TranscriptTurnCreate) -> None:
         chunk = turn.text.strip()
-        if not chunk:
+        if not chunk or is_hallucination_loop(chunk):
             return
         pre_turn: TranscriptTurnCreate | None = None
         post_turn: TranscriptTurnCreate | None = None
@@ -457,6 +481,8 @@ async def run_speechmatics_audio_proxy(
         diarization="speaker",
         max_delay=2.0,
         enable_partials=True,
+        audio_filtering_config={"volume_threshold": 3.5},
+        transcript_filtering_config={"remove_disfluencies": True},
         additional_vocab=vocab_payload or None,
     )
     audio_format = AudioFormat(
